@@ -5,9 +5,16 @@ $id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 
 // ===========1============
 // Definisikan $query untuk mengambil data buku + nama kategori dengan JOIN berdasarkan id
-$query = "
-    
+$query = "SELECT books.*,
+        categories.category_name AS category_name
+    FROM
+        books
+    JOIN
+        categories ON books.category_id = categories.id
+    WHERE
+        books.id = $id
 ";
+
 $result = mysqli_query($conn, $query);
 $book = mysqli_fetch_assoc($result);
 ?>
@@ -37,25 +44,25 @@ $book = mysqli_fetch_assoc($result);
                             <div class="form-floating mb-3">
                                 <!-- ====================2================= -->
                                 <!-- Isi attribute value gunakan htmlspecialchars untuk judul buku yang diisi dengan nilai dari database -->
-                                <input type="text" class="form-control" id="title" value="" disabled>
+                                <input type="text" class="form-control" id="title" value="<?= htmlspecialchars($book['title']) ?>" disabled>
                                 <label for="title">Judul Buku</label>
                             </div>
                             <div class="form-floating mb-3">
                                 <!-- ====================3================= -->
                                 <!-- Isi attribute value gunakan htmlspecialchars untuk kategori yang diisi dengan nilai dari database -->
-                                <input type="text" class="form-control" id="category" value="" disabled>
+                                <input type="text" class="form-control" id="category" value="<?= htmlspecialchars($book['category_name']) ?>" disabled>
                                 <label for="category">Kategori</label>
                             </div>
                             <div class="form-floating mb-3">
                                 <!-- ====================4================= -->
                                 <!-- Isi attribute value gunakan htmlspecialchars untuk penulis yang diisi dengan nilai dari database -->
-                                <input type="text" class="form-control" id="author" value="" disabled>
+                                <input type="text" class="form-control" id="author" value="<?= htmlspecialchars($book['author']) ?>" disabled>
                                 <label for="author">Penulis</label>
                             </div>
                             <div class="form-floating mb-3">
                                 <!-- ====================5================= -->
                                 <!-- Isi attribute value gunakan (int) untuk stok yang diisi dengan nilai dari database -->
-                                <input type="text" class="form-control" id="stock" value="" disabled>
+                                <input type="text" class="form-control" id="stock" value="<?= (int)$book['stock'] ?>" disabled>
                                 <label for="stock">Stok</label>
                             </div>
                             <a href="form_update_book.php?id=<?= $id ?>" class="btn btn-warning mb-2 w-100">Edit</a>

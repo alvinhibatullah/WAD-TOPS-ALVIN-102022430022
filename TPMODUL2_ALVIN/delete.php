@@ -3,18 +3,22 @@ include 'connect.php';
 
 // ===============1==============
 // If statement untuk mengambil GET request dari URL kemudian simpan di variabel id
-if (isset()) {
-    $id = ;
+if (isset($_GET['id'])) {
+    $id = $_GET['id'];
 
     // ==============2=============
     // Definisikan $query untuk menghapus data menggunakan $id
-    $delete_query = ;
-    mysqli_query($conn, $delete_query);
+    $query = "DELETE FROM books WHERE id = ?";
+
+    $stmt = mysqli_prepare($conn, $query);
+    mysqli_stmt_bind_param($stmt, 'i', $id);
+    $success = mysqli_stmt_execute($stmt);
 
     // =============3=============
     // Eksekusi query
-    if () {
+    if ($success && mysqli_stmt_affected_rows($stmt) > 0) {
         header("Location: list_books.php");
+        exit;
     } else {
         echo "
         <script>
@@ -24,6 +28,4 @@ if (isset()) {
         exit;
     }
 }
-
-mysqli_close($conn);
 ?>

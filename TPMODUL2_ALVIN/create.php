@@ -4,20 +4,24 @@ include 'connect.php';
 // ==============1===============
 // If statement untuk mengecek POST request dari form
 // Lalu definisikan variabel2 untuk menyimpan data yang dikirim dari POST
-if (isset($_POST[''])) {
-    $title = ;
-    $categoryId = ;
-    $author = ;
-    $stock = ;
+if (isset($_POST['create'])) {
+    $title = $_POST["title"];
+    $categoryId = $_POST["category_id"];
+    $author = $_POST["author"];
+    $stock = $_POST["stock"];
 
     // ===============2===============
     // Definisikan $query untuk melakukan tambah data ke database
-    $query = ;
-    mysqli_query($conn, $query);
+    $query = "INSERT INTO books(title, category_id, author, stock)
+    VALUES (?, ?, ?, ?)";
+    
+    $stmt = mysqli_prepare($conn, $query);
+    mysqli_stmt_bind_param($stmt, 'sisi', $title, $categoryId, $author, $stock);
+    $success = mysqli_stmt_execute($stmt);
 
     // ==============3================
     // Eksekusi query
-    if () {
+    if (mysqli_affected_rows($conn) > 0) {
         header("Location: list_books.php");
     } else {
         echo "

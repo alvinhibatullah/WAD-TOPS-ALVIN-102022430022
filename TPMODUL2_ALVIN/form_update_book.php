@@ -5,14 +5,20 @@ $id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 
 // ===========1============
 // Definisikan $query untuk mengambil data buku berdasarkan id
-$query = ;
-
-$result = mysqli_query($conn, $query);
+$query = "SELECT * FROM books WHERE id = ?";
+$stmt = mysqli_prepare($conn, $query);
+mysqli_stmt_bind_param($stmt, 'i', $id);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
 $book = mysqli_fetch_assoc($result);
 
 // ====================2================= 
 // Ambil semua kategori dari tabel categories
-$categories = mysqli_query($conn, ...);
+if (!$book) {
+    die("Buku tidak ditemukan.");
+}
+$categories = mysqli_query($conn, "SELECT * FROM categories");
+
 
 ?>
 
@@ -35,13 +41,13 @@ $categories = mysqli_query($conn, ...);
                 <div class="form-floating mb-3">
                     <!-- ====================3================= -->
                     <!-- Isi attribute value gunakan htmlspecialchars untuk judul buku yang diisi dengan nilai dari database -->
-                    <input type="text" class="form-control" name="title" value="" required>
-                    <label>Judul Buku</label>
+                    <input type="text" class="form-control" name="title" value="<?= htmlspecialchars($book["title"]) ?>" required>
+                    <label for="judul_buku">Judul Buku</label>
                 </div>
                 <!-- ====================3================= -->
                 <!-- Isi attribute name dropdown untuk kategori yang harus diisi -->
                 <div class="form-floating mb-3">
-                    <select class="form-select" id="selectCategory" name="" required>
+                    <select class="form-select" id="selectCategory" name="category_id" required>
                         <option value="" disabled>-- Pilih Kategori --</option>
                         <?php while ($category = mysqli_fetch_assoc($categories)): ?>
                             <!-- ====================4================= -->
@@ -51,22 +57,24 @@ $categories = mysqli_query($conn, ...);
                             - jika id $category option sama dengan yang ada di $book maka tambahkan selected
                             - menampilkan nama kategori dan gunakan htmlspecialchars  
                             -->
-                            
-                        <?php endwhile; ?>
-                    </select>
+                            <option value="<?= $category['id'] ?>" <?= $category['id'] == $book['category_id'] ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($category['category_name']) ?>
+                                    </option>
+                                <?php endwhile; ?>
+                            </select>
                     <label for="selectCategory">Kategori</label>
                 </div>
                 <div class="form-floating mb-3">
                     <!-- ====================5================= -->
                     <!-- Isi attribute value gunakan htmlspecialchars untuk penulis buku yang diisi dengan nilai dari database -->
-                    <input type="text" class="form-control" name="author" value="" required>
-                    <label>Penulis</label>
+                    <input type="text" class="form-control" name="author" value="<?= htmlspecialchars($book["author"]) ?>" required>
+                    <label for="author">Penulis</label>
                 </div>
                 <div class="form-floating mb-3">
                     <!-- ====================6================= -->
                     <!-- Isi attribute value gunakan (int) untuk stok yang diisi dengan nilai dari database -->
-                    <input type="number" class="form-control" name="stock" value="" min="0" required>
-                    <label>Stok</label>
+                    <input type="number" class="form-control" name="stock" value="<?= (int)$book["stock"] ?>" min="0" required>
+                    <label for="number">Stok</label>
                 </div>
                 <button type="submit" name="update" class="btn btn-primary">Simpan</button>
             </form>

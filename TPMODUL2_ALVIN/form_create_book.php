@@ -3,7 +3,7 @@ include 'connect.php';
 
 // ====================1================= 
 // Ambil semua kategori dari tabel categories
-$categories = ;
+$categories = mysqli_query($conn, "SELECT * FROM categories");
 ?>
 
 <!DOCTYPE html>
@@ -24,13 +24,13 @@ $categories = ;
                 <div class="form-floating mb-3">
                     <!-- ====================2================= -->
                     <!-- Isi attribute name input untuk judul yang harus diisi -->
-                    <input type="text" class="form-control" name="" placeholder="Judul Buku" required>
+                    <input type="text" class="form-control" name="title" placeholder="Judul Buku" required>
                     <label>Judul Buku</label>
                 </div>
                 <div class="form-floating mb-3">
                     <!-- ====================3================= -->
                     <!-- Isi attribute name dropdown untuk kategori yang harus diisi -->
-                    <select class="form-select" id="selectCategory" name="" required>
+                    <select class="form-select" id="selectCategory" name="category_id" required>
                         <option value="" disabled selected>-- Pilih Kategori --</option>
                         <?php while ($category = mysqli_fetch_assoc($categories)) : ?>
                             <!-- ====================4================= -->
@@ -39,6 +39,9 @@ $categories = ;
                             - valuenya itu id  
                             - menampilkan nama kategori dan gunakan htmlspecialchars  
                             -->
+                            <option value="<?= $category['id'] ?>">
+                                <?= htmlspecialchars($category['category_name']) ?>
+                                </option>
                         <?php endwhile; ?>
                     </select>
                     <label for="selectCategory">Kategori</label>
@@ -46,13 +49,13 @@ $categories = ;
                 <div class="form-floating mb-3">
                     <!-- ====================5================= -->
                     <!-- Isi attribute name input untuk penulis yang harus diisi -->
-                    <input type="text" class="form-control" name="" placeholder="Penulis" required>
+                    <input type="text" class="form-control" name="author" placeholder="Penulis" required>
                     <label>Penulis</label>
                 </div>
                 <div class="form-floating mb-3">
                     <!-- ====================6================= -->
                     <!-- Isi attribute name input untuk stok yang harus diisi -->
-                    <input type="number" class="form-control" name="" placeholder="Stok" min="0" required>
+                    <input type="number" class="form-control" name="stock" placeholder="Stok" min="0" required>
                     <label>Stok</label>
                 </div>
                 <button type="submit" name="create" class="btn btn-primary">+ Tambah Buku</button>

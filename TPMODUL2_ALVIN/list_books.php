@@ -5,10 +5,23 @@ $search = isset($_GET['search']) ? $_GET['search'] : '';
 
 // ============1============
 // Definisikan $query untuk mengambil data buku sesuai dengan yang dicari + nama kategori dengan JOIN berdasarkan id
-$query = "
-    
+$query = "SELECT books.*,
+        categories.category_name
+    FROM
+        books
+    JOIN
+        categories ON books.category_id = categories.id
+    WHERE
+        books.title LIKE ?
+    ORDER BY
+        books.id DESC
 ";
-$result = mysqli_query($conn, $query);
+
+$stmt = mysqli_prepare($conn, $query);
+$searchTerm = "%" . $search . "%";
+mysqli_stmt_bind_param($stmt, 's', $searchTerm);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
 
 $books = [];
 while ($row = mysqli_fetch_assoc($result)) {
@@ -34,7 +47,7 @@ while ($row = mysqli_fetch_assoc($result)) {
         </div>
         <!-- ==================2================= -->
         <!-- Isi attribute method dengan GET -->
-        <form action="list_books.php" method="" class="mb-3">
+        <form action="list_books.php" method="GET" class="mb-3">
             <input type="text" name="search" class="form-control" placeholder="Cari judul buku..." value="<?= htmlspecialchars($search) ?>">
         </form>
 
@@ -61,10 +74,10 @@ while ($row = mysqli_fetch_assoc($result)) {
                                 <!-- ==================3================= -->
                                 <!-- Buatlah kolom untuk masing-masing variabel pada $book -->
                                 <td class="text-center"><?= $i + 1 ?></td>
-                                <td><?= htmlspecialchars($book['']) ?></td>
-                                <td><?= htmlspecialchars($book['']) ?></td>
-                                <td><?= htmlspecialchars($book['']) ?></td>
-                                <td class="text-center"><?= (int)$book[''] ?></td>
+                                <td><?= htmlspecialchars($book['title']) ?></td>
+                                <td><?= htmlspecialchars($book['category_name']) ?></td>
+                                <td><?= htmlspecialchars($book['author']) ?></td>
+                                <td class="text-center"><?= (int)$book['stock'] ?></td>
                                 <td class="text-center">
                                     <a href="form_detail_book.php?id=<?= $book['id'] ?>" class="btn btn-sm btn-primary">Detail</a>
                                 </td>
