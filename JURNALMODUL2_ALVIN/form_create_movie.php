@@ -82,7 +82,7 @@
                 <div class="form-floating mb-3">
                     <!-- ====================3================= -->
                     <!-- Isi attribute name input untuk sutradara -->
-                    <input type="text" class="form-control" name="directory" placeholder="Nama Sutradara" required>
+                    <input type="text" class="form-control" name="director" placeholder="Nama Sutradara" required>
                     <label>Sutradara</label>
                 </div>
 
