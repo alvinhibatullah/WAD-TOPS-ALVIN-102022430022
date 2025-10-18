@@ -85,7 +85,7 @@
                     <input type="text" class="form-control" name="director" placeholder="Nama Sutradara" required>
                     <label>Sutradara</label>
                 </div>
-
+                
                 <div class="form-floating mb-3">
                     <!-- ====================4================= -->
                     <!-- Isi attribute name input untuk tahun rilis -->
