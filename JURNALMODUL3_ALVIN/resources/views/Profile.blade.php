@@ -8,11 +8,11 @@
     <div class="profile-card animate-fadeup">
         <div class="profile-header">
             <div class="avatar animate-pop">
-                <span>{{ $mahasiswa->nama }}<!-- 2. Panggil variabel dari controller dan tampilkan 1 huruf pertama dari nama--></span>
+                <span>{{ substr($mahasiswa->nama, 0, 1) }}<!-- 2. Panggil variabel dari controller dan tampilkan 1 huruf pertama dari nama--></span>
             </div>
             <div class="profile-identity">
-                <h2><!-- 3. Panggil variabel dari controller untuk menampilkan nama--></h2>
-                <p><!-- 4. Panggil variabel dari controller untuk menampilkan NIM--></p>
+                <h2>{{ $mahasiswa->nama }}<!-- 3. Panggil variabel dari controller untuk menampilkan nama--></h2>
+                <p>{{ $mahasiswa->nim }}<!-- 4. Panggil variabel dari controller untuk menampilkan NIM--></p>
             </div>
         </div>
 

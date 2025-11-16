@@ -1,5 +1,5 @@
 <!-- 1. Hubungkan file Dashboard.blade.php dengan dashapp.blade.php-->
- @extends('app')
+ @extends('layouts/dashboard')
  @section('title', 'Dashboard Mahasiswa')
  @section('content')
 
@@ -8,7 +8,7 @@
         <div class="animated-bg"></div>
 
          <!-- 2. Isi value atribut href agar mendirect menuju halaman profile-->
-        <a href="{{ url('profil') }}" class="btn-profile-top rounded-pill px-4 shadow-sm">
+        <a href="{{ url('/profile') }}" class="btn-profile-top rounded-pill px-4 shadow-sm">
             view profile
             <i class="bi bi-person-circle me-1"></i> Lihat Profil
         </a>
@@ -20,7 +20,7 @@
                     <div class="logo-ring ring-2"></div>
                     <div class="logo-center">
                         <!-- 3. Isi value atribut src agar menampilkan logo EAD-->
-                        <img src="JURNALMODUL3_ALVIN/public/images/logo-ead.png" alt="Logo EAD">
+                        <img src="{{ asset ('images/logo-EAD.png') }}" alt="Logo EAD">
                     </div>
                 </div>
             </div>
@@ -43,7 +43,7 @@
                         </div>
                         <div class="info-text">
                             <p class="info-label">WAKTU AKSES</p>
-                            <h4 class="info-value"> Access Time<!-- 6. Panggil variabel dari controller untuk menampilkan waktu akses--></h4>
+                            <h4 class="info-value"> {{ accessTime }}<!-- 6. Panggil variabel dari controller untuk menampilkan waktu akses--></h4>
                         </div>
                     </div>
 
@@ -53,7 +53,7 @@
                         </div>
                         <div class="info-text">
                             <p class="info-label">TANGGAL AKSES</p>
-                            <h4 class="info-value"> Access Time<!-- 7. Panggil variabel dari controller untuk menampilkan waktu akses--></h4>
+                            <h4 class="info-value"> {{ tanggal }}<!-- 7. Panggil variabel dari controller untuk menampilkan waktu akses--></h4>
                         </div>
                     </div>
                 </div>

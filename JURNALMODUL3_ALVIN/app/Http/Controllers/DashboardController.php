@@ -28,7 +28,7 @@ class DashboardController extends Controller
 
     # 7. Buat method private getTanggal() untuk menghasilkan tanggal saat ini dalam format d-m-Y.
     $accessTime = date("H:i:s");
-    return view('dashboard', compact('mahasiswa', 'salam', 'accessTime'));
+    return view('dashboard', compact('mahasiswa', 'tanggal', 'salam', 'accessTime'));
     }
     private function getTanggal()
     {
